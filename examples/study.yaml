@@ -1,0 +1,15 @@
+# Vital signs form of an invented study. The limits are technical, not medical advice.
+key: [subject, visit]
+
+fields:
+  subject: { type: text, required: true, pattern: '\d{3}-\d{3}' }
+  visit: { type: text, required: true, values: [SCREENING, WEEK4, WEEK8] }
+  consent_date: { type: date, required: true }
+  visit_date: { type: date, required: true }
+  sbp: { type: number, required: true, min: 60, max: 250 }
+  dbp: { type: number, required: true, min: 30, max: 150 }
+  heart_rate: { type: number, min: 30, max: 220 }
+
+rules:
+  - { id: BP-ORDER, left: dbp, op: '<', right: sbp, message: Diastolic pressure must be below systolic }
+  - { id: CONSENT, left: consent_date, op: '<=', right: visit_date, message: Visit dated before consent }

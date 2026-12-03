@@ -1,0 +1,12 @@
+row,field,check
+4,sbp,type
+9,dbp,required
+15,visit,values
+22,sbp,max
+31,consent_date,CONSENT
+40,subject,pattern
+52,visit_date,future
+63,heart_rate,min
+77,visit_date,type
+90,dbp,BP-ORDER
+122,subject,duplicate
